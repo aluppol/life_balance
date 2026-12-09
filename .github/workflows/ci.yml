@@ -54,7 +54,7 @@ jobs:
         id: images
         run: |
           if [ ! -f deploy/images.json ]; then
-            echo "::error file=deploy/images.json,title=deploy contract::deploy/images.json is missing; see context.md §9 → Release flow"
+            echo "::error file=deploy/images.json,title=deploy contract::deploy/images.json is missing; CI builds and the deploy ships exactly the images it lists"
             exit 1
           fi
           if ! jq -e 'type == "array" and length > 0
