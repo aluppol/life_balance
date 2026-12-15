@@ -6,10 +6,6 @@ val libs = the<VersionCatalogsExtension>().named("libs")
 
 dependencies {
     implementation(platform(libs.findLibrary("spring-boot-dependencies").get()))
-    constraints {
-        implementation(libs.findLibrary("tomcat-embed-core").get())
-        implementation(libs.findLibrary("tomcat-embed-el").get())
-        implementation(libs.findLibrary("tomcat-embed-websocket").get())
-    }
+    implementation(platform(libs.findLibrary("jackson2-bom").get()))
     testImplementation(libs.findLibrary("spring-boot-starter-test").get())
 }
